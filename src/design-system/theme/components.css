@@ -611,6 +611,26 @@ input[type="range"],
     color: var(--ink);
   }
 }
+@media (pointer: coarse) {
+  :is(
+    input:not(
+      [type="checkbox"],
+      [type="radio"],
+      [type="range"],
+      [type="file"],
+      [type="color"],
+      [type="hidden"],
+      [type="button"],
+      [type="submit"],
+      [type="reset"]
+    ),
+    textarea,
+    select,
+    [contenteditable]:not([contenteditable="false"])
+  ) {
+    font-size: max(16px, 1em) !important;
+  }
+}
 :is(
   [data-slot="button"],
   :where(button):not([data-slot]):where(:not([data-slot="input-group"] > *)),
